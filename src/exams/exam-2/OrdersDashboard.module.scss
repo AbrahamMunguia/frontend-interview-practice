@@ -1,0 +1,36 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.box {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+
+  h2 {
+    margin-top: 0;
+    font-size: 18px;
+  }
+
+  ul {
+    padding-left: 18px;
+  }
+
+  button + button {
+    margin-left: 6px;
+  }
+}
+
+.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
