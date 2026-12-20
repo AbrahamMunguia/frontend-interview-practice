@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import { users } from '@/data/users';
 import { wait, randomBetween } from '@/lib/delay';
+import { rejectUnauthorized } from '@/lib/auth';
 import type { IApiError, IPaginatedResponse } from '@/types/api.types';
 import type { TUserSummary } from '@/types/user.types';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request): Promise<NextResponse<IPaginatedResponse<TUserSummary> | IApiError>> {
+  const unauthorized = rejectUnauthorized(request);
+  if (unauthorized) {
+    return unauthorized;
+  }
+
   const { searchParams } = new URL(request.url);
   const query = (searchParams.get('q') ?? '').trim().toLowerCase();
   const page = Math.max(1, Number(searchParams.get('page')) || 1);

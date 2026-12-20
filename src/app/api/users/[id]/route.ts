@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { users } from '@/data/users';
 import { wait, randomBetween } from '@/lib/delay';
+import { rejectUnauthorized } from '@/lib/auth';
 import type { IApiError, IItemResponse } from '@/types/api.types';
 import type { IUser } from '@/types/user.types';
 
@@ -11,9 +12,14 @@ interface IRouteContext {
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: IRouteContext,
 ): Promise<NextResponse<IItemResponse<IUser> | IApiError>> {
+  const unauthorized = rejectUnauthorized(request);
+  if (unauthorized) {
+    return unauthorized;
+  }
+
   await wait(randomBetween(200, 900));
 
   const user = users.find((item) => item.id === Number(params.id));
