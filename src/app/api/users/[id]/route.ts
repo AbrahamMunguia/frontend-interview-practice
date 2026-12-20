@@ -1,10 +1,19 @@
 import { NextResponse } from 'next/server';
 import { users } from '@/data/users';
 import { wait, randomBetween } from '@/lib/delay';
+import type { IApiError, IItemResponse } from '@/types/api.types';
+import type { IUser } from '@/types/user.types';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(_request, { params }) {
+interface IRouteContext {
+  params: { id: string };
+}
+
+export async function GET(
+  _request: Request,
+  { params }: IRouteContext,
+): Promise<NextResponse<IItemResponse<IUser> | IApiError>> {
   await wait(randomBetween(200, 900));
 
   const user = users.find((item) => item.id === Number(params.id));

@@ -1,6 +1,13 @@
 import Link from 'next/link';
 
-const exams = [
+interface IExamLink {
+  href: string;
+  title: string;
+  topic: string;
+  points: number;
+}
+
+const exams: IExamLink[] = [
   { href: '/exam-1', title: 'Exam 1: Team directory', topic: 'API consumption + component design', points: 6 },
   { href: '/exam-2', title: 'Exam 2: Orders dashboard', topic: 'Bug fixing (React 18 state and effects)', points: 3 },
   { href: '/exam-3', title: 'Exam 3: Button system', topic: 'Design system with SCSS', points: 1 },

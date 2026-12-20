@@ -2,13 +2,23 @@
 
 import { useState } from 'react';
 
-const initialNotes = [
+interface INote {
+  id: number;
+  text: string;
+}
+
+interface INoteRowProps {
+  note: INote;
+  onRemove: () => void;
+}
+
+const initialNotes: INote[] = [
   { id: 1, text: 'Call Acme about the late delivery' },
   { id: 2, text: 'Refund ORD-1004' },
   { id: 3, text: 'Ask warehouse for stock count' },
 ];
 
-function NoteRow({ note, onRemove }) {
+function NoteRow({ note, onRemove }: INoteRowProps) {
   const [draft, setDraft] = useState(note.text);
 
   return (
@@ -22,7 +32,7 @@ function NoteRow({ note, onRemove }) {
 export default function Notes() {
   const [notes, setNotes] = useState(initialNotes);
 
-  function remove(id) {
+  function remove(id: number) {
     setNotes(notes.filter((note) => note.id !== id));
   }
 

@@ -1,12 +1,14 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import './globals.scss';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Frontend Interview Practice',
   description: 'Hands-on exams for junior frontend developers',
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>

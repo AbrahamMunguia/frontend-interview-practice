@@ -4,21 +4,22 @@ import { useEffect, useState } from 'react';
 import styles from './TeamDirectory.module.scss';
 
 export default function TeamDirectory() {
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState(false);
   const [text, setText] = useState('');
   const [open, setOpen] = useState(false);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<any>(null);
 
   useEffect(() => {
     setLoading(true);
     fetch('/api/users')
       .then((res) => res.json())
-      .then((json) => {
+      .then((json: any) => {
         setUsers(json.data);
         setLoading(false);
-      });
+      })
+      .catch(() => setErr(true));
   }, []);
 
   const list = users.filter((u) => u.name.toLowerCase().includes(text.toLowerCase()));
@@ -35,6 +36,7 @@ export default function TeamDirectory() {
       />
 
       {loading && <p>Loading...</p>}
+      {err && <p>Something went wrong</p>}
 
       <ul className={styles.list}>
         {list.map((u) => (

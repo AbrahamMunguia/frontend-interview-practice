@@ -2,14 +2,14 @@
 
 **Time box:** 30 minutes. **Page:** http://localhost:3000/exam-3
 
-Design gave us tokens and a button spec. Today `Button.jsx` uses inline styles and hardcoded values.
+Design gave us tokens and a button spec. Today `Button.tsx` uses inline styles and hardcoded values.
 
 ## Your task
 
 1. Put the tokens below in `src/styles/_tokens.scss`.
 2. Rebuild `Button` with a SCSS module that only uses those tokens. No inline styles, no raw hex values.
 3. Support every variant, size and state in the spec.
-4. Redesign the props. The current ones are hard to read. Update `ButtonShowcase.jsx` to show every variant and size.
+4. Redesign the props and type them. The current ones are hard to read and typed as `any`. Update `ButtonShowcase.tsx` to show every variant and size.
 
 ## Tokens
 
@@ -40,4 +40,4 @@ Design gave us tokens and a button spec. Today `Button.jsx` uses inline styles a
 | 0.25 | Tokens defined once and used everywhere. |
 | 0.25 | Variants and sizes in SCSS without repeating yourself (maps, mixins or similar). |
 | 0.25 | Hover, focus-visible and disabled states. |
-| 0.25 | A clear props API. |
+| 0.25 | A clear, typed props API that still accepts native button props. |
