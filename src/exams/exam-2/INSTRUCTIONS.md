@@ -15,6 +15,7 @@ Support reported these problems. Find the cause of each one and fix it.
 
 - Fix the cause, not the symptom. Don't turn off React Strict Mode.
 - Keep the fix small. Don't rewrite the components.
+- Don't silence TypeScript or ESLint (`any`, `@ts-ignore`, `eslint-disable`). When you finish, `npm run check` has no warnings.
 - For each bug, add one or two lines to `FIXES.md` in this folder: what was wrong and why your fix works.
 
 ## Scoring (3 pts)

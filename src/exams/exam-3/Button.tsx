@@ -1,6 +1,7 @@
 'use client';
 
-export default function Button({ children, color, small, off, onClick }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- starter code, replace me
+export default function Button({ children, color, small, off, onClick }: any) {
   return (
     <button
       onClick={onClick}

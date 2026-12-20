@@ -3,7 +3,7 @@
 **Time box:** 90 minutes. **Page:** http://localhost:3000/exam-1
 
 The people team wants a directory of everyone in the company. A teammate started it in
-`TeamDirectory.jsx`, but it is one big component and only half works.
+`TeamDirectory.tsx`, but it is one big component and only half works.
 
 ## Your task
 
@@ -14,6 +14,7 @@ Turn it into a directory you would be happy to ship.
 3. Add pagination (`page`, `limit`).
 4. Clicking a person opens a detail panel. The list does not include `email`, `bio`, `skills`, `location` or `startedAt`. Get them.
 5. Split the UI into components and move data logic out of the view. Decide the structure and the names.
+6. Remove every `any`. The API types are in `src/types`. Use them, extend them, or add your own.
 
 You may create any files and folders you want. No new npm packages.
 
@@ -39,6 +40,6 @@ Both endpoints are slow on purpose. `/api/users` returns `503` about 1 in 8 time
 | 1 | Search and pagination through the API, search does not fire on every keystroke. |
 | 1 | Detail panel loads the full user and handles its own loading and error. |
 | 0.5 | Data fetching lives in a custom hook (or similar), not in the view. |
-| 0.5 | Naming and readability. Would a teammate understand every variable without asking? |
+| 0.5 | Naming and types. Clear names, typed props and responses, no `any`. |
 
 Be ready to explain your choices.

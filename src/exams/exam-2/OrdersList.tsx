@@ -1,20 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import type { IOrder, IOrdersResponse, TOrderFilter } from '@/types/order.types';
 import styles from './OrdersDashboard.module.scss';
 
-const filters = ['all', 'pending', 'shipped', 'delivered'];
+const filters: TOrderFilter[] = ['all', 'pending', 'shipped', 'delivered'];
 
 export default function OrdersList() {
-  const [status, setStatus] = useState('all');
-  const [orders, setOrders] = useState([]);
+  const [status, setStatus] = useState<TOrderFilter>('all');
+  const [orders, setOrders] = useState<IOrder[]>([]);
   const [load, setLoad] = useState(true);
 
   useEffect(() => {
     setLoad(true);
 
     fetch(`/api/orders?status=${status}`)
-      .then((res) => res.json())
+      .then((res) => res.json() as Promise<IOrdersResponse>)
       .then((json) => {
         setOrders(json.data);
         setLoad(false);

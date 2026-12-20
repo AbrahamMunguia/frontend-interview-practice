@@ -2,21 +2,31 @@
 
 import { useEffect, useState } from 'react';
 
-const products = [
+interface IProduct {
+  id: string;
+  name: string;
+  price: number;
+}
+
+interface ICartItem extends IProduct {
+  qty: number;
+}
+
+const products: IProduct[] = [
   { id: 'kbd', name: 'Keyboard', price: 49 },
   { id: 'mouse', name: 'Mouse', price: 25 },
   { id: 'hub', name: 'USB-C Hub', price: 35 },
 ];
 
 export default function Cart() {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<ICartItem[]>([]);
   const [total, setTotal] = useState(0);
 
   useEffect(() => {
     setTotal(items.reduce((sum, item) => sum + item.price * item.qty, 0));
   }, []);
 
-  function add(product) {
+  function add(product: IProduct) {
     const found = items.find((item) => item.id === product.id);
 
     if (found) {
@@ -28,7 +38,7 @@ export default function Cart() {
     setItems(items);
   }
 
-  function changeQty(id, qty) {
+  function changeQty(id: string, qty: number) {
     setItems(items.map((item) => (item.id === id ? { ...item, qty } : item)));
   }
 
