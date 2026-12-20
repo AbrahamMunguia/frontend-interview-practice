@@ -20,6 +20,8 @@ You may create any files and folders you want. No new npm packages.
 
 ## API
 
+Credentials: user name `123`, user key `123`.
+
 `GET /api/users?q=&page=1&limit=10`
 
 ```json
@@ -35,7 +37,8 @@ Both endpoints are slow on purpose. `/api/users` returns `503` about 1 in 8 time
 
 | Points | What we look at |
 | --- | --- |
-| 1.5 | Request states: loading, error with retry, empty. No stale or out-of-order results. |
+| 0.5 | Both endpoints authenticate correctly. |
+| 1 | Request states: loading, error with retry, empty. No stale or out-of-order results. |
 | 1.5 | Component design: small components, clear props, reusable pieces. |
 | 1 | Search and pagination through the API, search does not fire on every keystroke. |
 | 1 | Detail panel loads the full user and handles its own loading and error. |
